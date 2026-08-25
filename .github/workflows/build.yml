@@ -13,12 +13,15 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Install dependencies
+      - name: Install System Dependencies
         run: |
           sudo apt update
-          sudo apt install -y git zip unzip openjdk-17-jdk ffmpeg libffi-dev libssl-dev
+          sudo apt install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libreadline-dev libsqlite3-dev libgdbm-dev libdb5.3-dev libpcap-dev xz-utils libffi-dev libssl-dev cmake
+
+      - name: Install Python Dependencies
+        run: |
           pip install --upgrade pip
-          pip install buildozer cython setuptools
+          pip install buildozer "Cython<3.0.0" virtualenv setuptools
 
       - name: Auto accept Android Licenses & Build
         run: |
